@@ -4,7 +4,7 @@ Hardware comes first, so that the real motor is understood before it is modelled
 
 | # | Milestone | What it teaches | Status |
 |---|---|---|---|
-| M0 | Project from the Pico extension's wizard: blink, print over USB and UART | Toolchain, CMake, flashing, structure of the Pico SDK | Not started |
+| M0 | Project from the Pico extension's wizard: blink, print over USB and UART | Toolchain, CMake, flashing, structure of the Pico SDK | In progress |
 | M1 | AS5600: raw angle, magnet status, turn counting | I2C, datasheets, registers, angle wrap-around, first fixed-point scaling | Not started |
 | M2 | Motor open loop: PWM and direction through the TB6612FNG | PWM, H-bridges, brake and coast | Not started |
 | M3 | Both together: fixed-rate loop, then measure dead-band, speed and backlash | Timers, loop timing, estimating speed, how the motor really behaves | Not started |
@@ -21,17 +21,21 @@ Status values: *Not started*, *In progress*, *Done*.
 
 This section is how one working session hands over to the next. Each step is one pull request. When a milestone starts, its steps are listed here and agreed before any code is written. At the end of each step, its line is ticked and the pull request is linked.
 
-**Now:** M0 is ready to start. The wizard's project is in `C:\Users\mark\source\scratch\flastt_firmware` and builds.
+**Now:** M0 has started. Step 1 is done; step 2 is next. The wizard's project is in `C:\Users\mark\source\scratch\flastt_firmware` and builds.
 
-**Steps of the current milestone:** none yet. M0's steps are agreed when M0 starts.
+**Steps of M0** (agreed 2026-12-22):
+- [x] 1. ([d324acd](https://github.com/StealthFiend137/FLASTT/commit/d324acd), no pull request) First commit, straight to `main` as Review Workflow allows: README (with a note on line endings for Windows), MIT licence, `.gitignore`, `.gitattributes`, pull request template, `CLAUDE.md` and `.claude/settings.json`. The branch is renamed from `master` to `main`. The wiki stays on `master`, which GitHub wikis use.
+- [ ] 2. The wizard's files, as generated, in their own commit: `.gitignore` entries, `.vscode/`, `CMakeLists.txt`, `main.c` and `pico_sdk_import.cmake`, with a walk-through of `CMakeLists.txt`. The build is checked. `build/` stays out of git.
+- [ ] 3. Move `main.c` into `firmware/`.
+- [ ] 4. Blink the LED and print over USB and UART. Flash it and see it working.
+- [ ] 5. CI builds the firmware. Add `.clang-format` and the formatting check.
+- [ ] 6. The `pc/` build with Unity, one PC test, run in CI.
 
-**To settle when M0's steps are agreed:**
-- **The first commit** goes straight to `main`, as Review Workflow allows. It holds the README, the MIT licence, `.gitignore`, `CLAUDE.md` and `.claude/settings.json`. The branch is renamed from `master` to `main` at the same time. The wiki stays on `master`, which GitHub wikis use.
-- **The commit safeguard** did not prompt during planning. Test it first, in the default permission mode, with `git commit --dry-run`. If it still does not prompt, add a hook that asks.
-- **The wizard's files** come in as their own change. The wizard made `.gitignore`, `.vscode/`, `CMakeLists.txt`, `main.c` and `pico_sdk_import.cmake`, plus a `build/` folder that must stay out of git. Moving `main.c` into `firmware/` is a separate, later step.
-- **Line endings:** git on this machine converts line endings (`core.autocrlf` is on). Decide whether to add a `.gitattributes` file so every file is stored with the same line endings.
-- **The first PC test** (CI from M0): how it is built and run on Windows (CMake Tools, Visual Studio opening the folder, or the command line), and where the Unity test framework comes from.
-- **C formatting** is checked in CI from M0: decide where `clang-format` comes from, on this machine and in CI.
+**Settled when M0's steps were agreed:**
+- **Commit safeguard:** tested with `git commit --dry-run`, and it prompted. No hook is needed.
+- **Line endings:** `.gitattributes` stores every text file with LF (`* text=auto eol=lf`), whatever each machine's `core.autocrlf` says. It goes in the first commit, so nothing needs renormalising later. The README explains why this matters on Windows.
+- **The first PC test:** `pc/CMakeLists.txt` fetches Unity with CMake's `FetchContent`, pinned to a release tag. It is built from the command line with CMake, Ninja and MSVC, and CI runs the same commands. Visual Studio can also open the folder.
+- **C formatting:** on this machine, the `clang-format` that comes with Visual Studio (22.1.3). CI installs the `clang-format` pip package pinned to the same version.
 
 ## Notes
 

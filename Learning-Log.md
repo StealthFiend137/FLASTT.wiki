@@ -42,3 +42,20 @@ Explained, but not yet practised:
 Still unclear, or to come back to:
 - Fixed point has only been introduced. Teaching starts with angle scaling in M1.
 - The owner is new to Make and CMake. Explain each part of `CMakeLists.txt` when the wizard's files are reviewed in M0.
+
+## M0
+
+### M0 step 1: the first commit ([d324acd](https://github.com/StealthFiend137/FLASTT/commit/d324acd), straight to `main`)
+
+Covered:
+- How `.gitattributes` fixes the line endings git stores, overriding each machine's `core.autocrlf`, and why that goes in the first commit
+- Renaming the default branch from `master` to `main` before anything is pushed, and pushing with `-u` so the local branch tracks the remote one
+
+Understood:
+- *(for the owner to fill in)*
+
+Still unclear, or to come back to:
+- *(for the owner to fill in)*
+
+Explained, but not yet practised:
+- Fetching Unity with CMake's `FetchContent` (step 6), and pinning `clang-format` to one version on this machine and in CI (step 5)

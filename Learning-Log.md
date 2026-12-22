@@ -35,7 +35,10 @@ Explained, but not yet practised:
 - Hobby-servo PWM signals, as used by RC receivers
 - The AS5600's one-time "burn" commands, and why the firmware never uses them
 - How the TB6612FNG's `STBY` pin switches off both channels together, and how each channel stops on its own through its direction pins, by coasting or braking
-- The three stages of the magnet check: looking, measuring `OUT` with a multimeter, and reading the chip's registers
+- The three stages of the magnet check: looking, measuring `OUT` with a multimeter, and reading the chip's registers (`STATUS` 0x0B, `AGC` 0x1A, `MAGNITUDE` 0x1B–0x1C). The register reads are M1's first program
+- CMake, Make and Ninja, compared with `.csproj` and MSBuild. CMake describes the build, and Ninja runs the compiler. Why the CMake Tools integration was left off: the Pico extension already drives CMake and Ninja
+- Git identity (the name and email in each commit, which nobody checks) is separate from credentials (proof that you may push, held by Git Credential Manager)
 
 Still unclear, or to come back to:
 - Fixed point has only been introduced. Teaching starts with angle scaling in M1.
+- The owner is new to Make and CMake. Explain each part of `CMakeLists.txt` when the wizard's files are reviewed in M0.

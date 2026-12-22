@@ -21,9 +21,17 @@ Status values: *Not started*, *In progress*, *Done*.
 
 This section is how one working session hands over to the next. Each step is one pull request. When a milestone starts, its steps are listed here and agreed before any code is written. At the end of each step, its line is ticked and the pull request is linked.
 
-**Now:** before M0. See the checklist at the end of this page.
+**Now:** M0 is ready to start. The wizard's project is in `C:\Users\mark\source\scratch\flastt_firmware` and builds.
 
 **Steps of the current milestone:** none yet. M0's steps are agreed when M0 starts.
+
+**To settle when M0's steps are agreed:**
+- **The first commit** goes straight to `main`, as Review Workflow allows. It holds the README, the MIT licence, `.gitignore`, `CLAUDE.md` and `.claude/settings.json`. The branch is renamed from `master` to `main` at the same time. The wiki stays on `master`, which GitHub wikis use.
+- **The commit safeguard** did not prompt during planning. Test it first, in the default permission mode, with `git commit --dry-run`. If it still does not prompt, add a hook that asks.
+- **The wizard's files** come in as their own change. The wizard made `.gitignore`, `.vscode/`, `CMakeLists.txt`, `main.c` and `pico_sdk_import.cmake`, plus a `build/` folder that must stay out of git. Moving `main.c` into `firmware/` is a separate, later step.
+- **Line endings:** git on this machine converts line endings (`core.autocrlf` is on). Decide whether to add a `.gitattributes` file so every file is stored with the same line endings.
+- **The first PC test** (CI from M0): how it is built and run on Windows (CMake Tools, Visual Studio opening the folder, or the command line), and where the Unity test framework comes from.
+- **C formatting** is checked in CI from M0: decide where `clang-format` comes from, on this machine and in CI.
 
 ## Notes
 

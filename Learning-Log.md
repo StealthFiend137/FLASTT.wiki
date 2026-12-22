@@ -1,0 +1,41 @@
+# Learning Log
+
+FLASTT is mainly a learning project, so this page records what has been learned, step by step. A new working session reads it before explaining anything. It can then build on what is already known, rather than repeating it or skipping it.
+
+At the end of each step, Claude drafts the entry and the owner corrects it. The entry belongs to the owner: only they can say what they have understood.
+
+## How to write an entry
+
+```
+### M1 step 2: reading the raw angle (PR link)
+
+Covered:
+- I2C register reads, and why the angle is split across two registers
+
+Understood:
+- what the owner says they are now comfortable with
+
+Still unclear, or to come back to:
+- open questions, and topics to explain again
+
+Explained, but not yet practised:
+- ideas that were described but not yet used in code
+```
+
+"Covered" is what the step dealt with. "Understood" is the owner's own judgement, never Claude's.
+
+## Planning (before M0)
+
+Covered in discussion. Nothing in this section has been practised in code.
+
+Explained, but not yet practised:
+- Software-in-the-loop (SIL) and hardware-in-the-loop (HIL) testing, and why the virtual servo is a simulation rather than an emulator
+- Why the encoder on the output shaft puts gearbox backlash inside the control loop, and why that can cause hunting
+- That the RP2040 has no floating-point hardware, and why fixed point is being learned gradually (M1, M3, M6b)
+- Hobby-servo PWM signals, as used by RC receivers
+- The AS5600's one-time "burn" commands, and why the firmware never uses them
+- How the TB6612FNG's `STBY` pin switches off both channels together, and how each channel stops on its own through its direction pins, by coasting or braking
+- The three stages of the magnet check: looking, measuring `OUT` with a multimeter, and reading the chip's registers
+
+Still unclear, or to come back to:
+- Fixed point has only been introduced. Teaching starts with angle scaling in M1.

@@ -4,7 +4,7 @@ Hardware comes first, so that the real motor is understood before it is modelled
 
 | # | Milestone | What it teaches | Status |
 |---|---|---|---|
-| M0 | Project from the Pico extension's wizard: blink, print over USB | Toolchain, CMake, flashing, structure of the Pico SDK | Not started |
+| M0 | Project from the Pico extension's wizard: blink, print over USB and UART | Toolchain, CMake, flashing, structure of the Pico SDK | Not started |
 | M1 | AS5600: raw angle, magnet status, turn counting | I2C, datasheets, registers, angle wrap-around, first fixed-point scaling | Not started |
 | M2 | Motor open loop: PWM and direction through the TB6612FNG | PWM, H-bridges, brake and coast | Not started |
 | M3 | Both together: fixed-rate loop, then measure dead-band, speed and backlash | Timers, loop timing, estimating speed, how the motor really behaves | Not started |
@@ -48,8 +48,8 @@ Each controller is tried on the virtual servo, then on the real one.
 ## Before M0 starts
 
 - [ ] Disable the MicroPico extension for this workspace.
-- [ ] Run the Raspberry Pi Pico extension's *New C/C++ Project* wizard, creating the project **outside** the repository. Use the name `flastt`, the Pico board, the I2C feature, console over both USB and UART, and the Debug Probe as debugger.
-- [ ] Confirm whether the board is a Pico or a Pico W.
+- [ ] Confirm whether the board is a Pico or a Pico W. The wizard asks for this.
+- [ ] Run the Raspberry Pi Pico extension's *New C/C++ Project* wizard, creating the project **outside** the repository. Use the name `flastt_firmware` (the library keeps the name `flastt`), the Pico board, the I2C feature, console over both USB and UART, and the Debug Probe as debugger.
 - [x] Create the first wiki page on GitHub, so that these draft pages can be published with their history.
 - [ ] Review the generated files before they are copied into the repository.
 - [ ] Check that Visual Studio has the *Desktop development with C++* workload.

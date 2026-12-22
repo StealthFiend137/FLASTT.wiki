@@ -80,5 +80,6 @@ FLASTT/
 
 - **The Pico project is at the root** because the Raspberry Pi Pico VS Code extension expects it there. The block that the extension marks "DO NOT EDIT" in `CMakeLists.txt` is never edited by hand.
 - **`flastt/` depends on nothing else in the repository.** Another project adds that folder with `add_subdirectory` and links to `flastt`.
+- **The firmware's CMake target is `flastt_firmware`,** so it does not clash with the library target `flastt`. The firmware file is `flastt_firmware.uf2`.
 - **`pc/` is a separate CMake build,** because the Pico and the PC use different compilers.
 - **Folders are created when first needed,** not in advance.

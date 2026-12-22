@@ -47,8 +47,8 @@ Each controller is tried on the virtual servo, then on the real one.
 
 ## Before M0 starts
 
-- [ ] Disable the MicroPico extension for this workspace.
-- [ ] Confirm whether the board is a Pico or a Pico W. The wizard asks for this.
+- [x] ~~Disable the MicroPico extension.~~ Not needed, and not possible: the Raspberry Pi Pico extension depends on it. MicroPico only starts in MicroPython projects (folders containing `.micropico` or `.picowgo`), so it stays inactive in this C project.
+- [x] Confirm whether the board is a Pico or a Pico W. The wizard asks for this. It is a Pico (RP2040), not a Pico W.
 - [ ] Run the Raspberry Pi Pico extension's *New C/C++ Project* wizard, creating the project **outside** the repository. Use the name `flastt_firmware` (the library keeps the name `flastt`), the Pico board, the I2C feature, console over both USB and UART, and the Debug Probe as debugger.
 - [x] Create the first wiki page on GitHub, so that these draft pages can be published with their history.
 - [ ] Review the generated files before they are copied into the repository.

@@ -59,3 +59,23 @@ Still unclear, or to come back to:
 
 Explained, but not yet practised:
 - Fetching Unity with CMake's `FetchContent` (step 6), and pinning `clang-format` to one version on this machine and in CI (step 5)
+
+### M0 step 2: the wizard's files ([pull request 1](https://github.com/StealthFiend137/FLASTT/pull/1))
+
+Covered:
+- The two stages of a CMake build: CMake configures and writes the build plan, then Ninja runs it
+- `CMakeLists.txt` section by section, compared with `.csproj` and MSBuild: targets, `add_executable`, `target_link_libraries`, and cached settings such as `PICO_BOARD`
+- Why `pico_sdk_import.cmake` is included before `project()`: the SDK has to choose the ARM compiler before CMake looks for one
+- What the "DO NOT EDIT" block does: it pins the SDK, toolchain and picotool versions
+- What `pico_sdk_import.cmake` and each file in `.vscode/` are for
+- Why `build` is ignored, and how `!.vscode/*` un-ignores files
+
+Understood:
+- *(for the owner to fill in)*
+
+Still unclear, or to come back to:
+- *(for the owner to fill in)*
+
+Explained, but not yet practised:
+- `PRIVATE`, `PUBLIC` and `INTERFACE` in CMake, which matter once the `flastt` library exists
+- The `.uf2` and `.elf` files: one is for flashing (step 4), the other for the debugger

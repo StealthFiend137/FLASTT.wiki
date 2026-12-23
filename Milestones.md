@@ -21,11 +21,11 @@ Status values: *Not started*, *In progress*, *Done*.
 
 This section is how one working session hands over to the next. Each step is one pull request. When a milestone starts, its steps are listed here and agreed before any code is written. At the end of each step, its line is ticked and the pull request is linked.
 
-**Now:** M0 has started. Step 1 is done; step 2 is next. The wizard's project is in `C:\Users\mark\source\scratch\flastt_firmware` and builds.
+**Now:** Step 2 is finished, and its [pull request](https://github.com/StealthFiend137/FLASTT/pull/1) is waiting for the owner to merge it. Step 3 is next, and starts from `main` after that merge.
 
 **Steps of M0** (agreed 2026-12-22):
 - [x] 1. ([d324acd](https://github.com/StealthFiend137/FLASTT/commit/d324acd), no pull request) First commit, straight to `main` as Review Workflow allows: README (with a note on line endings for Windows), MIT licence, `.gitignore`, `.gitattributes`, pull request template, `CLAUDE.md` and `.claude/settings.json`. The branch is renamed from `master` to `main`. The wiki stays on `master`, which GitHub wikis use.
-- [ ] 2. The wizard's files, as generated, in their own commit: `.gitignore` entries, `.vscode/`, `CMakeLists.txt`, `main.c` and `pico_sdk_import.cmake`, with a walk-through of `CMakeLists.txt`. The build is checked. `build/` stays out of git.
+- [x] 2. ([pull request 1](https://github.com/StealthFiend137/FLASTT/pull/1)) The wizard's files, as generated, in their own commit: `.gitignore` entries, `.vscode/`, `CMakeLists.txt`, `main.c` and `pico_sdk_import.cmake`, with a walk-through of `CMakeLists.txt`. The build is checked. `build/` stays out of git.
 - [ ] 3. Move `main.c` into `firmware/`.
 - [ ] 4. Blink the LED and print over USB and UART. Flash it and see it working.
 - [ ] 5. CI builds the firmware. Add `.clang-format` and the formatting check.
@@ -63,5 +63,5 @@ Each controller is tried on the virtual servo, then on the real one.
 - [x] Confirm whether the board is a Pico or a Pico W. The wizard asks for this. It is a Pico (RP2040), not a Pico W.
 - [x] Run the Raspberry Pi Pico extension's *New C/C++ Project* wizard, creating the project **outside** the repository. Use the name `flastt_firmware` (the library keeps the name `flastt`), the Pico board, the I2C feature, console over both USB and UART, and the Debug Probe as debugger. Leave *Use project name as entry point file name* unticked, so the main file is `main.c`. Done in `C:\Users\mark\source\scratch\flastt_firmware`, and it builds.
 - [x] Create the first wiki page on GitHub, so that these draft pages can be published with their history.
-- [ ] Review the generated files before they are copied into the repository.
+- [x] Review the generated files before they are copied into the repository. Done as M0 step 2.
 - [x] Check that Visual Studio has the *Desktop development with C++* workload.

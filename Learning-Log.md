@@ -79,3 +79,22 @@ Still unclear, or to come back to:
 Explained, but not yet practised:
 - `PRIVATE`, `PUBLIC` and `INTERFACE` in CMake, which matter once the `flastt` library exists
 - The `.uf2` and `.elf` files: one is for flashing (step 4), the other for the debugger
+
+### M0 step 3: the Pico project moves into `firmware/` ([pull request 2](https://github.com/StealthFiend137/FLASTT/pull/2))
+
+Covered:
+- How CMake finds source files: only those listed in `add_executable`, relative to the folder holding `CMakeLists.txt`. SDK-style `.csproj` files include them automatically
+- Seeing the configure stage fail on a missing source file, before Ninja or the compiler ran
+- Where the Pico project should live. The owner questioned keeping it at the root, and a look at the extension's code showed that it only needs to be at the top of the folder open in VS Code
+- How git works out renames by comparing file contents, rather than recording them, and why moved files were left unchanged
+- Why the `build` pattern in `.gitignore` matches at any depth, but `.vscode/*` needed its new path
+
+Understood:
+- *(for the owner to fill in)*
+
+Still unclear, or to come back to:
+- *(for the owner to fill in)*
+
+Explained, but not yet practised:
+- Adding the library from outside the project folder, with `add_subdirectory(../flastt flastt)`
+- A `.code-workspace` file, to show `firmware/` and `flastt/` together in VS Code. `firmware/` has to be listed first. To be decided when `flastt/` is created

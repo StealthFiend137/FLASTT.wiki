@@ -52,7 +52,6 @@ Folders are arranged by who uses the code.
 
 ```
 FLASTT/
-├── CMakeLists.txt, pico_sdk_import.cmake, .vscode/    Pico project
 ├── flastt/              the library: all another project needs
 │   ├── CMakeLists.txt
 │   ├── include/flastt/      public headers
@@ -60,7 +59,9 @@ FLASTT/
 │   ├── control/             control logic and angle handling
 │   ├── protocol/            commands and telemetry (optional)
 │   └── settings/            saved calibration and gains (optional)
-├── firmware/            the FLASTT firmware: main.c, pins and default gains
+├── firmware/            the Pico project: open this folder in VS Code
+│   ├── CMakeLists.txt, pico_sdk_import.cmake, .vscode/
+│   └── main.c, pins and default gains
 ├── pc/                  C code that runs on the PC
 │   ├── CMakeLists.txt
 │   ├── plant/               plant model and gear motor profiles
@@ -78,7 +79,7 @@ FLASTT/
 └── .github/             CI and pull request template
 ```
 
-- **The Pico project is at the root** because the Raspberry Pi Pico VS Code extension expects it there. The block that the extension marks "DO NOT EDIT" in `CMakeLists.txt` is never edited by hand.
+- **The Pico project is in `firmware/`,** so that each part of the repository holds its own build. The Raspberry Pi Pico VS Code extension looks for the project at the top of the folder that is open, so open `firmware/`, not the repository root. The project was first planned for the root, in the belief that the extension needed it there. The block that the extension marks "DO NOT EDIT" in `CMakeLists.txt` is never edited by hand.
 - **`flastt/` depends on nothing else in the repository.** Another project adds that folder with `add_subdirectory` and links to `flastt`.
 - **The firmware's CMake target is `flastt_firmware`,** so it does not clash with the library target `flastt`. The firmware file is `flastt_firmware.uf2`.
 - **`pc/` is a separate CMake build,** because the Pico and the PC use different compilers.

@@ -70,7 +70,7 @@ Covered:
 - Why `pico_sdk_import.cmake` is included before `project()`: the SDK has to choose the ARM compiler before CMake looks for one
 - What the "DO NOT EDIT" block does: it pins the SDK, toolchain and picotool versions
 - What `pico_sdk_import.cmake` and each file in `.vscode/` are for
-- Why `build` is ignored, and how `!.vscode/*` un-ignores files
+- Why `build` is ignored, and how a leading `!` un-ignores files. The rule used here, `!.vscode/*`, turned out not to be enough, and was corrected after step 3
 
 Understood:
 - Everything covered in this step. Ignoring and un-ignoring files with `.gitignore` was new
@@ -90,6 +90,7 @@ Covered:
 - Where the Pico project should live. The owner questioned keeping it at the root, and a look at the extension's code showed that it only needs to be at the top of the folder open in VS Code
 - How git works out renames by comparing file contents, rather than recording them, and why moved files were left unchanged
 - Why the `build` pattern in `.gitignore` matches at any depth, but `.vscode/*` needed its new path
+- Using a `.code-workspace` file to open several folders in VS Code, with `firmware/` listed first because the Pico extension only looks at the first folder. The owner made one with `firmware/` and the wiki, and Compile works from it. It is not committed. Whether to share one is to be decided when `flastt/` is created
 
 Understood:
 - Everything covered in this step. How `.gitignore` patterns match was unclear at first, and clear after a second explanation on 2026-12-24
@@ -99,5 +100,16 @@ Still unclear, or to come back to:
 
 Explained, but not yet practised:
 - Adding the library from outside the project folder, with `add_subdirectory(../flastt flastt)`
-- A `.code-workspace` file, to show `firmware/` and `flastt/` together in VS Code. `firmware/` has to be listed first. To be decided when `flastt/` is created
 - Nested `.gitignore` files, which keep each folder's rules beside its code. The owner asked about this, as the root file could grow with each language
+
+### After M0 step 3: correcting a `.gitignore` rule ([pull request 3](https://github.com/StealthFiend137/FLASTT/pull/3))
+
+Covered:
+- Git never looks inside an ignored folder, so a file in one cannot be un-ignored on its own. The folder has to be un-ignored, with `!.vscode`
+- Testing an ignore rule with a temporary global ignore file, and using `git check-ignore -v` to see which rule applies to a file
+
+Understood:
+- Why the folder itself has to be un-ignored
+
+Still unclear, or to come back to:
+- Nothing from this fix

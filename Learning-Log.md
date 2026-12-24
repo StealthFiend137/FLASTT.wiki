@@ -113,3 +113,26 @@ Understood:
 
 Still unclear, or to come back to:
 - Nothing from this fix
+
+### M0 step 4: blink, and print over USB and UART ([pull request 4](https://github.com/StealthFiend137/FLASTT/pull/4))
+
+Covered:
+- GPIO output: giving a pin to software control, making it an output, and driving it high or low
+- How `stdio_init_all` registers each enabled output, so that one `printf` reaches both USB and UART
+- UART sends whether or not anyone is listening, but USB output is dropped until a terminal opens the port. Seen on the board: UART began with the startup line, and USB began at `Blink 7`
+- The Debug Probe as a go-between: it passes the Pico's UART to the PC as a COM port. Its port stays open when the Pico restarts, while the Pico's own USB port disappears and comes back
+- BOOTSEL mode: a bootloader in the chip's ROM that appears as the `RPI-RP2` drive
+- Flashing through the Debug Probe's debug connector (SWD), with the Pico extension's *Flash Pico Project (SWD)*. It needs no BOOTSEL and writes the `.elf`, so the `.elf` is not only for the debugger
+- Not part of the step, but useful: C's integer types only have minimum sizes, and their names do not match C#'s. `unsigned long` is 32 bits on the Pico and on Windows, but 64 bits on 64-bit Linux, while C#'s `ulong` is always 64. This is why the project uses types such as `uint32_t`
+- `printf` cannot check the types of its arguments, so `main.c` casts a `uint32_t` to `unsigned long` to match `%lu` on every compiler
+
+Understood:
+- Everything covered in this step
+
+Still unclear, or to come back to:
+- Nothing from this step
+
+Explained, but not yet practised:
+- Flashing over USB with the `.uf2`: copying it to the `RPI-RP2` drive, or using the extension's Run button, which uses `picotool`. The firmware now on the board lets the Run button restart it into BOOTSEL mode, so the physical button is rarely needed
+- Using the debugger, through the same SWD connection
+- `PRIu32` from `<inttypes.h>`, the alternative to the cast

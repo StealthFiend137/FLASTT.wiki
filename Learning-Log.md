@@ -52,10 +52,12 @@ Covered:
 - Renaming the default branch from `master` to `main` before anything is pushed, and pushing with `-u` so the local branch tracks the remote one
 
 Understood:
-- *(for the owner to fill in)*
+- Why `.gitattributes` goes in the first commit
+- Renaming the default branch before the first push, and what `git push -u` does
+- Line endings between Linux and Windows, and what git converts. This was unclear at first, and clear after a second explanation on 2026-12-24
 
 Still unclear, or to come back to:
-- *(for the owner to fill in)*
+- Nothing from this step
 
 Explained, but not yet practised:
 - Fetching Unity with CMake's `FetchContent` (step 6), and pinning `clang-format` to one version on this machine and in CI (step 5)
@@ -71,10 +73,10 @@ Covered:
 - Why `build` is ignored, and how `!.vscode/*` un-ignores files
 
 Understood:
-- *(for the owner to fill in)*
+- Everything covered in this step. Ignoring and un-ignoring files with `.gitignore` was new
 
 Still unclear, or to come back to:
-- *(for the owner to fill in)*
+- Nothing from this step
 
 Explained, but not yet practised:
 - `PRIVATE`, `PUBLIC` and `INTERFACE` in CMake, which matter once the `flastt` library exists
@@ -90,11 +92,12 @@ Covered:
 - Why the `build` pattern in `.gitignore` matches at any depth, but `.vscode/*` needed its new path
 
 Understood:
-- *(for the owner to fill in)*
+- Everything covered in this step. How `.gitignore` patterns match was unclear at first, and clear after a second explanation on 2026-12-24
 
 Still unclear, or to come back to:
-- *(for the owner to fill in)*
+- Nothing from this step
 
 Explained, but not yet practised:
 - Adding the library from outside the project folder, with `add_subdirectory(../flastt flastt)`
 - A `.code-workspace` file, to show `firmware/` and `flastt/` together in VS Code. `firmware/` has to be listed first. To be decided when `flastt/` is created
+- Nested `.gitignore` files, which keep each folder's rules beside its code. The owner asked about this, as the root file could grow with each language
